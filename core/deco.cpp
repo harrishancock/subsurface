@@ -480,10 +480,10 @@ void dump_tissues(struct deco_state *ds)
 	int ci;
 	printf("N2 tissues:");
 	for (ci = 0; ci < 16; ci++)
-		printf(" %6.3e", ds->tissue_n2_sat[ci]);
+		printf(" %6.9e", ds->tissue_n2_sat[ci]);
 	printf("\nHe tissues:");
 	for (ci = 0; ci < 16; ci++)
-		printf(" %6.3e", ds->tissue_he_sat[ci]);
+		printf(" %6.9e", ds->tissue_he_sat[ci]);
 	printf("\n");
 }
 #endif

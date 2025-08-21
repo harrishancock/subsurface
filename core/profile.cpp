@@ -870,6 +870,13 @@ static void calculate_deco_information(struct deco_state *ds, const struct deco_
 	/* For VPM-B outside the planner, iterate until deco time converges (usually one or two iterations after the initial)
 	 * Set maximum number of iterations to 10 just in case */
 
+#if DECO_CALC_DEBUG & 1
+	printf("===================================\n");
+	printf("TISSUES BEFORE DIVE:\n");
+	dump_tissues(ds);
+	printf("===================================\n");
+#endif
+
 	while ((abs(prev_deco_time - ds->deco_time) >= 30) && (count_iteration < 10)) {
 		depth_t first_ceiling, current_ceiling, last_ceiling;
 		int last_ndl_tts_calc_time = 0, final_tts = 0 , time_clear_ceiling = 0;
@@ -1004,6 +1011,11 @@ static void calculate_deco_information(struct deco_state *ds, const struct deco_
 				/* Restore "real" deco state for next real time step */
 				cache_data.restore(ds, decoMode(in_planner) == VPMB);
 			}
+#if DECO_CALC_DEBUG & 1
+			printf("[%d:%d] duration_secs=%d p_amb_start=%.6e p_amb_end=%.6e :\n", count_iteration, i, t1 - t0,
+			       dive->depth_to_bar(prev.depth), dive->depth_to_bar(entry.depth));
+			dump_tissues(ds);
+#endif
 		}
 		if (decoMode(in_planner) == VPMB && !in_planner) {
 			int this_deco_time;
@@ -1032,9 +1044,6 @@ static void calculate_deco_information(struct deco_state *ds, const struct deco_
 		}
 	}
 
-#if DECO_CALC_DEBUG & 1
-	dump_tissues(ds);
-#endif
 	unlock_planner();
 }
 
