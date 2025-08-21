@@ -54,7 +54,7 @@ fi
 
 # Build
 mkdir -p "${SUBSURFACE_ROOT}/${OUTPUT_DIR}"
-docker exec -u ${FULL_USER} -e OUTPUT_DIR=${CONTAINER_SUBSURFACE_DIR}/${OUTPUT_DIR} -t ${CONTAINER_NAME} bash -x subsurface/packaging/windows/in-container-build.sh
+docker exec -u ${FULL_USER} -e OUTPUT_DIR=${CONTAINER_SUBSURFACE_DIR}/${OUTPUT_DIR} -t ${CONTAINER_NAME} bash -x subsurface/packaging/windows/in-container-build.sh -install-docs
 
 # Stop the container
 docker stop ${CONTAINER_NAME}
