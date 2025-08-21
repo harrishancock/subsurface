@@ -252,7 +252,7 @@ int dive_table::calculate_cns(struct dive &dive) const
 					    : nr_dives;
 #if DECO_CALC_DEBUG & 2
 	if (static_cast<size_t>(i) < size())
-		printf("\n\n*** CNS for dive #%d %d\n", i, ()[i]->number);
+		printf("\n\n*** CNS for dive #%d %d\n", i, (*this)[i]->number);
 	else
 		printf("\n\n*** CNS for dive #%d\n", i);
 #endif
@@ -464,7 +464,7 @@ int dive_table::init_decompression(struct deco_state *ds, const struct dive *div
 	int i = divenr != std::string::npos ? static_cast<int>(divenr)
 					    : nr_dives;
 #if DECO_CALC_DEBUG & 2
-	if (i < dive_table.nr)
+	if (static_cast<size_t>(i) < size())
 		printf("\n\n*** Init deco for dive #%d %d\n", i, (*this)[i]->number);
 	else
 		printf("\n\n*** Init deco for dive #%d\n", i);
